@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getUser } from "@/lib/auth";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import {
   PenLine,
@@ -48,12 +50,24 @@ async function HomeContent({
 
   const user = await getUser();
 
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+
+  if (!user || !token) {
+    redirect("/login");
+  }
+
   const response = await fetch(`http://127.0.0.1:8000/api/posts?page=${page}`, {
     headers: {
       Accept: "application/json",
+      Authorization: `Bearer ${token}`,
     },
     cache: "no-store",
   }).catch(() => null);
+
+  if (response?.status === 401) {
+    redirect("/login");
+  }
 
   if (!response || !response.ok) {
     return (
@@ -79,15 +93,13 @@ async function HomeContent({
               Semua Artikel
             </h1>
 
-            {user && (
-              <Link
-                href="/posts/create"
-                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-red-700"
-              >
-                <PenLine size={16} />
-                Buat Artikel
-              </Link>
-            )}
+            <Link
+              href="/posts/create"
+              className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-red-700"
+            >
+              <PenLine size={16} />
+              Buat Artikel
+            </Link>
           </div>
 
           <p className="mt-3 text-gray-500">
