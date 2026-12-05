@@ -1,0 +1,19 @@
+# Laravel
+/laravel/vendor/
+/laravel/.env
+/laravel/.env.*
+!/laravel/.env.example
+
+# Next.js
+/nextjs/node_modules/
+/nextjs/.next/
+/nextjs/out/
+/nextjs/.env*
+!/nextjs/.env.example
+
+# Logs
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db
