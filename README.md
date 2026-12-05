@@ -32,12 +32,14 @@
 
    ```bash
    cd laravel
+   composer install
    ```
 
 2. Salin konfigurasi environment
 
    ```cmd
    copy .env.example .env
+   php artisan key:generate
    ```
 
 3. Buat database MySQL bernama `garuda_cyber`, kemudian sesuaikan konfigurasi pada file `laravel/.env`.
